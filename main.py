@@ -1,5 +1,6 @@
 import time
 from KafkaIO import KafkaIO, ConsumerOrWriter
+
 from stockPricingGenerator import Generator
 from quixstreams import Application
 import json
@@ -20,9 +21,7 @@ def Consume() -> None:
             if msg is None:
                 print("Waiting...")
             elif msg.error() is not None:
-                #   raise Exception(msg.error())
-                pass
-
+                raise Exception(msg.error())
             else:
                 key = msg.key().decode("utf-8")
                 value = msg.value().decode("utf-8")

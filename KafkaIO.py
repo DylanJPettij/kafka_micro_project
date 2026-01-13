@@ -36,3 +36,5 @@ class KafkaIO:
                     broker_address=broker_address,
                     loglevel=loglevel,
                 )
+            case _:
+                raise ValueError("Invalid ConsumerOrWriter value")
